@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ที่เที่ยว | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html" aria-current="page">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>แหล่งท่องเที่ยวแนะนำจังหวัดประจวบคีรีขันธ์</h1>
+    <p>รวมสถานที่ท่องเที่ยวเด่นอำเภอละ 1 แห่ง ครบทั้ง 8 อำเภอของจังหวัดประจวบคีรีขันธ์</p>
+
+    <div class="search-box">
+      <input type="text" id="placeSearch" onkeyup="searchPlace()" placeholder="ค้นหาชื่อสถานที่ท่องเที่ยว หรืออำเภอ เช่น หัวหิน ปราณบุรี ถ้ำพระยานคร อ่าวมะนาว...">
+    </div>
+
+    <div class="district-filter" aria-label="ค้นหาตาม 8 อำเภอของจังหวัดประจวบคีรีขันธ์">
+      <button type="button" class="district-btn active" onclick="filterDistrict('ทั้งหมด', this)">ทั้งหมด (8 อำเภอ)</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอหัวหิน', this)">1. หัวหิน</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอปราณบุรี', this)">2. ปราณบุรี</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอสามร้อยยอด', this)">3. สามร้อยยอด</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอกุยบุรี', this)">4. กุยบุรี</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอเมืองประจวบคีรีขันธ์', this)">5. เมืองประจวบฯ</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอทับสะแก', this)">6. ทับสะแก</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอบางสะพาน', this)">7. บางสะพาน</button>
+      <button type="button" class="district-btn" onclick="filterDistrict('อำเภอบางสะพานน้อย', this)">8. บางสะพานน้อย</button>
+    </div>
+
+    <!-- 1. อำเภอหัวหิน -->
+    <section class="card district-section" data-district="อำเภอหัวหิน">
+      <span class="badge">อำเภอหัวหิน</span>
+      <h3>1. อำเภอหัวหิน</h3>
+
+      <div class="spot-block">
+        <h4>สถานีรถไฟหัวหิน</h4>
+        <img class="place-img" src="images/สถานีรถไฟหัวหิน.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="สถานีรถไฟหัวหิน">
+        <p>สถานีรถไฟเก่าแก่ที่มีสถาปัตยกรรมไม้สีแดงครีมอันโดดเด่นและมีเอกลักษณ์คู่เมืองหัวหิน</p>
+     <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=สถานีรถไฟหัวหิน">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=สถานีรถไฟหัวหิน&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 2. อำเภอปราณบุรี -->
+    <section class="card district-section" data-district="อำเภอปราณบุรี">
+      <span class="badge">อำเภอปราณบุรี</span>
+      <h3>2. อำเภอปราณบุรี</h3>
+
+      <div class="spot-block">
+        <h4>วนอุทยานปราณบุรี</h4>
+        <img class="place-img" src="images/วนอุทยานปราณบุรี.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="วนอุทยานปราณบุรี">
+        <p>เส้นทางเดินศึกษาธรรมชาติป่าชายเลนและป่าสนชายทะเล พร้อมจุดชมวิวริมแม่น้ำปราณบุรี</p>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=วนอุทยานปราณบุรี">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=วนอุทยานปราณบุรี&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 3. อำเภอสามร้อยยอด -->
+    <section class="card district-section" data-district="อำเภอสามร้อยยอด">
+      <span class="badge">อำเภอสามร้อยยอด</span>
+      <h3>3. อำเภอสามร้อยยอด</h3>
+
+      <div class="spot-block">
+        <h4>ถ้ำพระยานคร</h4>
+        <img class="place-img" src="images/ถ้ำพระยานคร.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="ถ้ำพระยานคร สามร้อยยอด">
+        <p>ถ้ำขนาดใหญ่ในอุทยานแห่งชาติเขาสามร้อยยอด ภายในมีพระที่นั่งคูหาคฤหาสน์ที่แสงอาทิตย์ส่องลงมาอย่างงดงาม</p>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ถ้ำพระยานคร">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=ถ้ำพระยานคร&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 4. อำเภอกุยบุรี -->
+    <section class="card district-section" data-district="อำเภอกุยบุรี">
+      <span class="badge">อำเภอกุยบุรี</span>
+      <h3>4. อำเภอกุยบุรี</h3>
+
+      <div class="spot-block">
+        <h4>อุทยานแห่งชาติกุยบุรี</h4>
+        <img class="place-img" src="images/อุทยานแห่งชาติกุยบุรี.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="อุทยานแห่งชาติกุยบุรี">
+        <p>แหล่งดูช้างป่าและกระทิงในธรรมชาติที่ขึ้นชื่อแห่งหนึ่งของประเทศไทย บรรยากาศร่มรื่นอุดมสมบูรณ์</p>
+       <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติกุยบุรี">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=อุทยานแห่งชาติกุยบุรี&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 5. อำเภอเมืองประจวบคีรีขันธ์ -->
+    <section class="card district-section" data-district="อำเภอเมืองประจวบคีรีขันธ์">
+      <span class="badge">อำเภอเมืองประจวบคีรีขันธ์</span>
+      <h3>5. อำเภอเมืองประจวบคีรีขันธ์</h3>
+
+      <div class="spot-block">
+        <h4>อ่าวมะนาว</h4>
+        <img class="place-img" src="images/อ่าวมะนาว.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="อ่าวมะนาว">
+        <p>อ่าวโค้งสวยงามในเขตพื้นที่กองบิน 5 บรรยากาศร่มรื่นด้วยแนวทิวสน เหมาะสำหรับพักผ่อน เดินเล่นริมชายหาด และชมวิวทะเล</p>
+       <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=อ่าวมะนาว">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=อ่าวมะนาว&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 6. อำเภอทับสะแก -->
+    <section class="card district-section" data-district="อำเภอทับสะแก">
+      <span class="badge">อำเภอทับสะแก</span>
+      <h3>6. อำเภอทับสะแก</h3>
+
+      <div class="spot-block">
+        <h4>อุทยานแห่งชาติหาดวนกร</h4>
+        <img class="place-img" src="images/อุทยานแห่งชาติหาดวนกร.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="อุทยานแห่งชาติหาดวนกร ทับสะแก">
+        <p>อุทยานแห่งชาติริมทะเลที่เงียบสงบ ร่มรื่นด้วยแนวป่าสนและป่าชายเลน มีเส้นทางเดินศึกษาธรรมชาติและจุดชมวิวทะเลสวยงาม</p>
+    <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติหาดวนกร">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=อุทยานแห่งชาติหาดวนกร&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 7. อำเภอบางสะพาน -->
+    <section class="card district-section" data-district="อำเภอบางสะพาน">
+      <span class="badge">อำเภอบางสะพาน</span>
+      <h3>7. อำเภอบางสะพาน</h3>
+
+      <div class="spot-block">
+        <h4>หาดบ้านกรูด</h4>
+        <img class="place-img" src="images/หาดบ้านกรูด.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="หาดบ้านกรูด บางสะพาน">
+        <p>ชายหาดทรายสีทองบรรยากาศผ่อนคลายและเงียบสงบ เหมาะสำหรับเดินเล่นริมทะเล เล่นน้ำ และพักผ่อนหย่อนใจ</p>
+      <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=หาดบ้านกรูด">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=หาดบ้านกรูด&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <!-- 8. อำเภอบางสะพานน้อย -->
+    <section class="card district-section" data-district="อำเภอบางสะพานน้อย">
+      <span class="badge">อำเภอบางสะพานน้อย</span>
+      <h3>8. อำเภอบางสะพานน้อย</h3>
+
+      <div class="spot-block">
+        <h4>น้ำตกไทรคู่</h4>
+        <img class="place-img" src="images/น้ำตกไทรคู่.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}" alt="น้ำตกไทรคู่ บางสะพานน้อย">
+        <p>น้ำตกขนาดเล็กท่ามกลางธรรมชาติร่มรื่นในอำเภอบางสะพานน้อย เหมาะสำหรับแวะพักผ่อนสัมผัสอากาศเย็นสบายและเสียงน้ำไหล</p>
+     <a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=น้ำตกไทรคู่">เปิดแผนที่ Google Maps</a>
+<div class="map-box">
+  <iframe src="https://maps.google.com/maps?q=น้ำตกไทรคู่&hl=th&z=17&output=embed" loading="lazy"></iframe>
+</div>
+    </section>
+
+    <p id="noResultMsg" style="display:none;">ไม่พบสถานที่ท่องเที่ยวที่ตรงกับคำค้นหาหรืออำเภอที่เลือก</p>
+
+    <a class="button" href="plan.html">จัดแผนเที่ยวหนึ่งวัน</a>
+  </main>
+
+  <footer>
+    <p>นส.ณัฐนันท์ นวนผ่อง 049 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <script>
+    let selectedDistrict = 'ทั้งหมด';
+
+    function applyFilters() {
+      const keyword = document.getElementById('placeSearch').value.trim().toLowerCase();
+      const sections = document.querySelectorAll('.district-section');
+      let visibleCount = 0;
+
+      sections.forEach(section => {
+        const districtName = (section.dataset.district || '').toLowerCase();
+        const textContent = section.textContent.toLowerCase();
+        const matchesDistrict = (selectedDistrict === 'ทั้งหมด') || (districtName === selectedDistrict.toLowerCase());
+        const matchesKeyword = !keyword || textContent.includes(keyword);
+
+        if (matchesDistrict && matchesKeyword) {
+          section.style.display = '';
+          visibleCount++;
+        } else {
+          section.style.display = 'none';
+        }
+      });
+
+      document.getElementById('noResultMsg').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function filterDistrict(district, btnElement) {
+      selectedDistrict = district;
+      document.querySelectorAll('.district-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnElement) {
+        btnElement.classList.add('active');
+      }
+      applyFilters();
+    }
+
+    function searchPlace() {
+      applyFilters();
+    }
+  </script>
+</body>
+</html>

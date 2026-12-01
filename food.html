@@ -1,0 +1,727 @@
+
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>อาหารและของฝาก | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* เอาเส้นขอบและเงาออก */
+    main .card,
+    main .district-item,
+    main .shop-block {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent;
+    }
+
+    main table,
+    main tr,
+    main td,
+    main th {
+      border: none !important;
+    }
+
+    main hr {
+      display: none;
+    }
+
+    main .card {
+      padding: 20px 0;
+      margin-bottom: 25px;
+    }
+
+    /* รูปภาพอาหาร */
+    .food-img {
+      display: block;
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin: 12px 0;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    /* กล่องค้นหา */
+    .search-box {
+      background: #f4f9f6;
+      padding: 20px;
+      border-radius: 12px;
+      border: none;
+      margin: 24px 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1rem;
+      border: none;
+      background: #ffffff;
+      border-radius: 10px;
+      box-sizing: border-box;
+      margin-top: 10px;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #81b995;
+    }
+
+    /* ป้ายชื่ออำเภอ */
+    .badge {
+      display: inline-block;
+      background-color: #e2f1e8;
+      color: #1e5631;
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    /* จัดระยะห่างร้านอาหาร */
+    .shop-block {
+      margin-top: 20px;
+      margin-bottom: 30px;
+      padding: 10px 0;
+      border: none !important;
+    }
+
+    .shop-block h4 {
+      color: #1e5631;
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .shop-block p {
+      line-height: 1.8;
+      margin: 12px 0;
+    }
+
+    /* จัดระยะห่างแต่ละอำเภอ */
+    .district-item {
+      margin-bottom: 35px;
+      padding: 20px 0;
+      border: none !important;
+    }
+
+    /* ลิงก์แผนที่ */
+    .map-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 0.95rem;
+      background: #e2f1e8;
+      color: #1e5631;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .map-link:hover {
+      background: #2e7d32;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* แผนที่ไม่มีเส้นขอบ */
+    .map-box {
+      width: 100%;
+      height: 250px;
+      border: none !important;
+      border-radius: 12px;
+      margin-top: 12px;
+      overflow: hidden;
+      box-shadow: none !important;
+    }
+
+    .map-box iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ข้อความเมื่อค้นหาไม่พบ */
+    #noResult {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: #666;
+      background: #f9f9f9;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    /* จัดหัวข้อ */
+    main h1,
+    main h2,
+    main h3 {
+      color: #1e5631;
+    }
+
+    main p {
+      line-height: 1.8;
+    }
+
+    main .card ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    main .card li {
+      margin-bottom: 20px;
+      border: none !important;
+    }
+
+    /* รองรับโทรศัพท์ */
+    @media (max-width: 600px) {
+      .food-img {
+        max-height: 220px;
+      }
+
+      .map-box {
+        height: 200px;
+      }
+
+      .search-box {
+        padding: 15px;
+      }
+
+      .district-item {
+        padding: 10px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html" aria-current="page">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <h1>อาหารและของฝาก</h1>
+    <p>ชิมเมนูอร่อยประจำถิ่นและเลือกซื้อของฝากจากชุมชน</p>
+
+    <!-- อาหารพื้นถิ่น -->
+    <section class="card">
+      <h2>อาหารพื้นถิ่น</h2>
+      <p>แนะนำเมนูเด่นของชุมชน</p>
+
+      <ul>
+        <li>
+          <strong>อาหารทะเล</strong> เมนูยอดฮิตติดอันดับ
+          <img class="food-img"
+               src="images/อาหารทะเล.jpg"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic2.png';}"
+               alt="อาหารทะเล">
+        </li>
+
+        <li>
+          <strong>ข้าวผัดทะเล</strong> เมนูติดโต๊ะที่ต้องมีร่วม
+          <img class="food-img"
+               src="images/ข้าวผัดทะเล.jpg"
+               onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+               alt="ข้าวผัดทะเล">
+        </li>
+      </ul>
+    </section>
+
+    <!-- ของฝาก -->
+    <section class="card">
+      <h2>ของฝากจากชุมชน</h2>
+      <p>แนะนำผลิตภัณฑ์ท้องถิ่นและจุดจำหน่ายที่ผู้เดินทางแวะได้</p>
+
+      <ul>
+        <li>
+          <strong>กล้วยฉาบสมุนไพรและผลไม้อบแห้ง:</strong>
+          กลุ่มแม่บ้านเกษตรกร วางจำหน่ายที่ศูนย์ OTOP ชุมชน
+        </li>
+
+        <li>
+          <strong>ผ้าทอมือย้อมสีธรรมชาติ:</strong>
+          ลวดลายเอกลักษณ์ประจำถิ่น เหมาะสำหรับเป็นของขวัญ
+        </li>
+
+        <li>
+          <strong>น้ำพริกเผากุ้งแห้ง:</strong>
+          บรรจุกระปุกอย่างดี พกพาสะดวก เก็บได้นาน
+        </li>
+      </ul>
+    </section>
+
+    <!-- ช่องค้นหา -->
+    <h2>ค้นหาร้านอาหารแนะนำทั้ง 8 อำเภอ จังหวัดประจวบคีรีขันธ์</h2>
+
+    <div class="search-box">
+      <label for="searchInput">
+        <strong>🔍 พิมพ์ชื่ออำเภอ ชื่อร้านอาหาร หรือเมนู</strong>
+      </label>
+
+      <input type="text"
+             id="searchInput"
+             class="search-input"
+             placeholder="ค้นหา เช่น หัวหิน ปราณบุรี อาหารทะเล..."
+             oninput="searchDistrict()">
+    </div>
+
+    <div id="noResult">
+      <p>ไม่พบร้านอาหารที่ค้นหา กรุณาลองพิมพ์ชื่ออำเภอหรือชื่อร้านอาหารอีกครั้ง</p>
+    </div>
+
+    <!-- 1. อำเภอหัวหิน -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอหัวหิน</span>
+      <h3>3 ร้านอาหารแนะนำ อำเภอหัวหิน</h3>
+
+      <div class="shop-block">
+
+        <h4>1. บ้านอิสระ (Baan Itsara Restaurant)</h4>
+
+        <img class="food-img"
+             src="images/ร้านบ้านอิสระ หัวหิน.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="บ้านอิสระ หัวหิน">
+
+        <p>ร้านอาหารบรรยากาศร่มรื่นริมทะเลหัวหิน เมนูเด็ด ปูม้านึ่ง หอยเชลล์อบเนยกระเทียม ปลากะพงทอดน้ำปลา</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/place/Baan+Itsara+Restaurant/@12.5823719,99.9530987,17z/data=!3m1!4b1!4m6!3m5!1s0x30fdaa504e07cfd9:0x88a5d6420a979c8f!8m2!3d12.5823719!4d99.9556736!16s%2Fg%2F1tg65jz0?entry=ttu">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=12.5823719,99.9556736&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่บ้านอิสระ"></iframe>
+        </div>
+
+      </div>
+
+      <div class="shop-block">
+
+        <h4>2. ร้านเจ๊กเปี๊ยะ หัวหิน</h4>
+
+        <img class="food-img"
+             src="images/ร้านเจ๊กเปี๊ยะ หัวหิน.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic2.png';}"
+             alt="ร้านเจ๊กเปี๊ยะ หัวหิน">
+
+        <p>สภากาแฟและร้านอาหารระดับตำนานใจกลางเมืองหัวหิน เมนูเด็ด จิ้มจุ่มทะเล กาแฟโบราณ และซีฟู้ดช่วงเย็น</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ร้านเจ๊กเปี๊ยะ+หัวหิน">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=ร้านเจ๊กเปี๊ยะ+หัวหิน&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านเจ๊กเปี๊ยะ"></iframe>
+        </div>
+
+      </div>
+
+      <div class="shop-block">
+
+        <h4>3. ร้านอยู่เย็น หัวหิน บัลโคนี</h4>
+
+        <img class="food-img"
+             src="images/ร้านอยู่เย็น หัวหิน บัลโคนี.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/market1.png';}"
+             alt="ร้านอยู่เย็น หัวหิน บัลโคนี">
+
+        <p>ร้านอาหารไทย-ซีฟู้ดบรรยากาศดีติดชายหาดหัวหิน เมนูเด็ด เมนูแนะนำยอดฮิตทางร้าน</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=YouYen+Huahin+Balcony+29+Naebkehardt+Rd+Hua+Hin">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=29+Naebkehardt+Rd,+Hua+Hin,+Prachuap+Khiri+Khan+77110&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านอยู่เย็น"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 2. อำเภอปราณบุรี -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอปราณบุรี</span>
+      <h3>2 ร้านอาหารแนะนำ อำเภอปราณบุรี</h3>
+
+      <div class="shop-block">
+
+        <h4>1. ร้านครัวลูกสาว ปากน้ำปราณ</h4>
+
+        <img class="food-img"
+             src="images/ร้านครัวลูกสาว ปากน้ำปราณ.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="ร้านครัวลูกสาว ปากน้ำปราณ">
+
+        <p>ร้านซีฟู้ดเจ้าดังประจำปากน้ำปราณ เมนูเด็ด กุ้งทอดซอสมะขาม ปลาหมึกผัดไข่เค็ม</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ร้านครัวลูกสาว+ปากน้ำปราณ">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=ร้านครัวลูกสาว+ปากน้ำปราณ&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านครัวลูกสาว"></iframe>
+        </div>
+
+      </div>
+
+      <div class="shop-block">
+
+        <h4>2. ร้านเจ๊เตียง ซีฟู้ด ปราณบุรี</h4>
+
+        <img class="food-img"
+             src="images/ร้านเจ๊เตียง ซีฟู้ด ปราณบุรี.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="เจ๊เตียง ซีฟู้ด ปราณบุรี">
+
+        <p>ร้านซีฟู้ดย่านปราณบุรี เมนูเด็ดของทางร้านต้องซ้ำทุกครั้งที่มา</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=เจ๊เตียง+ซีฟู้ด+ปราณบุรี">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=เจ๊เตียง+ซีฟู้ด+ปราณบุรี&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านเจ๊เตียง"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 3. อำเภอสามร้อยยอด -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอสามร้อยยอด</span>
+      <h3>3 ร้านอาหารแนะนำ อำเภอสามร้อยยอด</h3>
+
+      <div class="shop-block">
+
+        <h4>1. ร้านอาหารทะเลสามร้อยยอด</h4>
+
+        <img class="food-img"
+             src="images/ร้านอาหารทะเลสามร้อยยอด.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="ร้านอาหารทะเลสามร้อยยอด">
+
+        <p>ร้านอาหารทะเลบรรยากาศชายฝั่งสามร้อยยอด เมนูเด็ด อาหารทะเลสดและเมนูพื้นบ้านประจวบฯ</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารทะเล+สามร้อยยอด+ประจวบคีรีขันธ์">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=ร้านอาหารทะเล+สามร้อยยอด+ประจวบคีรีขันธ์&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านอาหารทะเลสามร้อยยอด"></iframe>
+        </div>
+
+      </div>
+
+      <div class="shop-block">
+
+        <h4>2. ร้านอาหารริมทะเล สามร้อยยอด</h4>
+
+        <img class="food-img"
+             src="images/ร้านอาหารริมทะเล สามร้อยยอด.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic2.png';}"
+             alt="ร้านอาหารริมทะเล สามร้อยยอด">
+
+        <p>ร้านอาหารบรรยากาศรับลมทะเลสามร้อยยอด เมนูเด็ด ซีฟู้ดสดและต้มยำรสกลมกล่อม</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารริมทะเล+สามร้อยยอด">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=ร้านอาหารริมทะเล+สามร้อยยอด&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านอาหารริมทะเล"></iframe>
+        </div>
+
+      </div>
+
+      <div class="shop-block">
+
+        <h4>3. ร้านอาหารท้องถิ่น สามร้อยยอด</h4>
+
+        <img class="food-img"
+             src="images/ร้านอาหารท้องถิ่น สามร้อยยอด.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/market1.png';}"
+             alt="ร้านอาหารท้องถิ่น สามร้อยยอด">
+
+        <p>ร้านอาหารสำหรับแวะพักระหว่างเที่ยวอุทยานแห่งชาติเขาสามร้อยยอด เมนูเด็ด อาหารไทยและอาหารทะเล</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอสามร้อยยอด+ประจวบคีรีขันธ์">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=อำเภอสามร้อยยอด+ประจวบคีรีขันธ์&hl=th&z=15&output=embed"
+                  loading="lazy"
+                  title="แผนที่อำเภอสามร้อยยอด"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 4. อำเภอกุยบุรี -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอกุยบุรี</span>
+      <h3>ร้านอาหารแนะนำ อำเภอกุยบุรี</h3>
+
+      <div class="shop-block">
+
+        <h4>1. บ้านหินริมหาด กุยบุรี</h4>
+
+        <img class="food-img"
+             src="images/บ้านหินริมหาด กุยบุรี.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="บ้านหินริมหาด กุยบุรี">
+
+        <p>ร้านอาหารบรรยากาศสบาย ๆ ย่านกุยบุรี เมนูเด็ด อาหารทะเลสดและเมนูท้องถิ่น</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=บ้านหินริมหาด+กุยบุรี+ประจวบคีรีขันธ์">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=12.0846,99.8586&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่บ้านหินริมหาด"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 5. อำเภอเมืองประจวบคีรีขันธ์ -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอเมืองประจวบคีรีขันธ์</span>
+      <h3>ร้านอาหารแนะนำ อำเภอเมืองประจวบคีรีขันธ์</h3>
+
+      <div class="shop-block">
+
+        <h4>1. ร้านอาหารฟองเบียร์</h4>
+
+        <img class="food-img"
+             src="images/ร้านอาหารฟองเบียร์.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="ร้านอาหารฟองเบียร์">
+
+        <p>ร้านอาหารบรรยากาศอ่าวประจวบคีรีขันธ์ เมนูเด็ด อาหารทะเลสดและอาหารไทยรสจัด</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารฟองเบียร์+อ่าวประจวบคีรีขันธ์">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=ร้านอาหารฟองเบียร์+อ่าวประจวบคีรีขันธ์&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านอาหารฟองเบียร์"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 6. อำเภอทับสะแก -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอทับสะแก</span>
+      <h3>ร้านอาหารแนะนำ อำเภอทับสะแก</h3>
+
+      <div class="shop-block">
+
+        <h4>1. ร้านอาหารครัวคุณต้น</h4>
+
+        <img class="food-img"
+             src="images/ร้านอาหารครัวคุณต้น.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="ร้านอาหารครัวคุณต้น">
+
+        <p>ร้านอาหารบ้าน ๆ บรรยากาศผ่อนคลายย่านทับสะแก เมนูเด็ด ซีฟู้ดสดและอาหารไทย</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=11.5529476,99.6327144">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=11.5529476,99.6327144&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านครัวคุณต้น"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 7. อำเภอบางสะพาน -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอบางสะพาน</span>
+      <h3>ร้านอาหารแนะนำ อำเภอบางสะพาน</h3>
+
+      <div class="shop-block">
+
+        <h4>1. เคียงเล ซีฟู้ดบางสะพาน</h4>
+
+        <img class="food-img"
+             src="images/เคียงเล ซีฟู้ดบางสะพาน.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="เคียงเล ซีฟู้ดบางสะพาน">
+
+        <p>ร้านอาหารทะเลสดย่านบางสะพาน เมนูเด็ด ปูม้า กุ้งทะเล และอาหารพื้นบ้านภาคใต้ตอนบน</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=เคียงเล+ซีฟู้ดบางสะพาน">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=เคียงเล+ซีฟู้ดบางสะพาน&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ร้านเคียงเล ซีฟู้ด"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- 8. อำเภอบางสะพานน้อย -->
+    <section class="card district-item">
+
+      <span class="badge">📍 อำเภอบางสะพานน้อย</span>
+      <h3>ร้านอาหารแนะนำ อำเภอบางสะพานน้อย</h3>
+
+      <div class="shop-block">
+
+        <h4>1. ครัวโอนัน</h4>
+
+        <img class="food-img"
+             src="images/ครัวโอนัน.jpg"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='images/pic1.png';}"
+             alt="ครัวโอนัน">
+
+        <p>ร้านอาหารย่านบางสะพานน้อย เมนูเด็ด อาหารทะเลและเมนูพื้นบ้าน</p>
+
+        <a class="map-link"
+           target="_blank"
+           rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=ครัวโอนัน">
+          📍 เปิดแผนที่ Google Maps
+        </a>
+
+        <div class="map-box">
+          <iframe src="https://maps.google.com/maps?q=ครัวโอนัน&hl=th&z=17&output=embed"
+                  loading="lazy"
+                  title="แผนที่ครัวโอนัน"></iframe>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© เที่ยวบ้านเรา | จังหวัดประจวบคีรีขันธ์</p>
+  </footer>
+
+  <!-- ระบบค้นหาร้านอาหาร -->
+  <script>
+    function searchDistrict() {
+      const keyword = document
+        .getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+      const districts = document.querySelectorAll(".district-item");
+
+      let found = false;
+
+      districts.forEach(function(district) {
+        const text = district.textContent.toLowerCase();
+
+        if (text.includes(keyword)) {
+          district.style.display = "";
+          found = true;
+        } else {
+          district.style.display = "none";
+        }
+      });
+
+      document.getElementById("noResult").style.display =
+        found ? "none" : "block";
+    }
+  </script>
+
+</body>
+</html>
